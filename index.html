@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Pantry</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pantry">
+<meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101319" media="(prefers-color-scheme: dark)">
+<style>
+:root{color-scheme:light dark;--bg:#f7f9fc;--card:#fff;--ink:#171b2b;--soft:#586079;--line:#d5dbe8;--go:#2743c9;--on:#fff;--tile:#e3e8f5;
+--soon:#fff0c2;--soonline:#e8bd45;--soonink:#6b4700;--bad:#ffe0dd;--badline:#e58a82;--badink:#95190f}
+@media(prefers-color-scheme:dark){:root{--bg:#101319;--card:#1d2230;--ink:#edf0f8;--soft:#a4adc4;--line:#343c50;--go:#9fb0ff;--on:#121a3c;--tile:#2b3246;
+--soon:#3b2f10;--soonline:#8f6f1d;--soonink:#ffd772;--bad:#431d1b;--badline:#a04a43;--badink:#ffb1a9}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,.pill,nav button{font-family:ui-rounded,-apple-system,system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 104px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:32px;line-height:1.15;margin:0}
+h2{font-size:19px;margin:24px 0 8px}
+p{margin:0}
+.soft{color:var(--soft);font-size:15px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,.file:focus-within{outline:3px solid var(--go);outline-offset:2px}
+.main{background:var(--go);border-color:var(--go);color:var(--on);font-weight:600}
+#search{width:100%;margin-top:16px}
+.field,#search{min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+select.field{-webkit-appearance:menulist;appearance:auto}
+#chips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:4px 16px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;border-radius:22px;white-space:nowrap}
+#chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}
+.item.soon{background:var(--soon);border-color:var(--soonline)}
+.item.bad{background:var(--bad);border-color:var(--badline)}
+.pic{flex:none;width:64px;height:64px;border-radius:12px;background:var(--tile);display:grid;place-items:center;font-size:36px;line-height:1;overflow:hidden;padding:0;border:0}
+.pic img{width:100%;height:100%;object-fit:cover}
+.body{flex:1;min-width:0}
+.name{display:block;width:100%;min-height:0;border:0;background:none;padding:0;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.exp{font-size:15px;color:var(--soft)}
+.soon .exp{color:var(--soonink);font-weight:600}
+.bad .exp{color:var(--badink);font-weight:600}
+.soon .soft,.bad .soft{color:var(--ink)}
+.acts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.step{display:flex;align-items:center}
+.step button{width:44px;padding:0;font-size:22px}
+.step b{min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+.item .acts{margin-left:-76px}
+#shop .acts{margin-top:26px}
+.acts .on{border-color:var(--go);color:var(--go);font-weight:600}
+.got .name{text-decoration:line-through;color:var(--soft)}
+.tick{flex:none;width:28px;height:28px;margin:18px 0 0;accent-color:var(--go)}
+.empty{padding:36px 0;color:var(--soft)}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px calc(env(safe-area-inset-bottom) + 8px)}
+nav div{max-width:568px;margin:auto;display:flex;gap:8px}
+nav button{flex:1;min-height:48px;border-color:transparent;background:none;padding:0 6px;color:var(--soft);white-space:nowrap}
+nav button[aria-current=page]{background:var(--tile);color:var(--ink);font-weight:600}
+nav .main{flex:.7;background:var(--go);color:var(--on)}
+dialog{width:100%;max-width:600px;max-height:94dvh;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);overflow:auto}
+dialog::backdrop{background:rgba(8,11,22,.55)}
+dialog h2{font-size:24px;margin:0 0 16px}
+.f{display:block;margin-bottom:16px}
+.f>span,.lab{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{min-width:0}
+.photo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.file{position:relative;display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
+.file input{position:absolute;inset:0;opacity:0;width:100%;font-size:0}
+.box{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:16px}
+.box .f{margin-bottom:12px}
+#dateImg{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:var(--tile);margin-top:12px}
+#readout{margin:8px 0 12px;font-size:15px}
+#readout button{margin:8px 8px 0 0}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;margin-bottom:16px}
+.check input{width:24px;height:24px;accent-color:var(--go)}
+.end{display:flex;gap:8px}
+.end button{flex:1}
+.danger{color:var(--badink)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 80px);max-width:568px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px}
+/* ---------- look ---------- */
+:root{--card:#fff;--ink:#14171f;--soft:#646b7a;--line:#e4e8ef;--go:#2f6fe4;--tile:#e6edf8;--fab:#14171f;--fabink:#fff;--shade:0 1px 2px rgba(30,45,80,.05),0 6px 18px rgba(30,45,80,.06);
+--soon:#fffaed;--bad:#fff4f3;--p-ok:#e3f1fd;--p-okink:#165a94;--p-soon:#ffe9bd;--p-soonink:#734a00;--p-bad:#ffdcdc;--p-badink:#a3182a;--p-check:#ebe3ff;--p-checkink:#5a2fc2;--p-none:#edeff3;--p-noneink:#555d6c}
+@media(prefers-color-scheme:dark){:root{--card:#1b1f28;--ink:#f0f2f7;--soft:#a3abbb;--line:#303644;--go:#8db4ff;--on:#0d1a35;--tile:#293244;--fab:#f0f2f7;--fabink:#14171f;--shade:none;
+--soon:#2a2416;--bad:#2e1c1e;--p-ok:#1b3a55;--p-okink:#a9d6ff;--p-soon:#55400f;--p-soonink:#ffdc8a;--p-bad:#5c2329;--p-badink:#ffc0c3;--p-check:#3d2f66;--p-checkink:#d5c6ff;--p-none:#2d323d;--p-noneink:#bcc3d0}}
+h1{font-size:28px}
+h2{font-size:17px;color:var(--soft);margin:24px 0 10px}
+#more{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;border:0;box-shadow:var(--shade)}
+.search{position:relative;margin-top:16px}
+.search svg{position:absolute;left:18px;top:14px;pointer-events:none}
+#search{margin:0;min-height:52px;border:0;border-radius:26px;padding:0 18px 0 52px;box-shadow:var(--shade)}
+#chips button{border:0;box-shadow:var(--shade);font-size:15px}
+.item{border:0;border-radius:24px;padding:12px;gap:14px;margin-bottom:12px;box-shadow:var(--shade)}
+.pic{width:88px;height:88px;border-radius:22px;font-size:46px}
+#shop .pic{width:72px;height:72px;font-size:38px}
+.t0{background:#fbe9d2}.t1{background:#dcebfb}.t2{background:#fbdedc}.t3{background:#dcf1e0}.t4{background:#d6eff1}.t5{background:#e7e4f8}.t6{background:#fdeac4}.t7{background:#f8e1ee}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-top:2px}
+.top .name{flex:1;min-width:0}
+.tag{flex:none;font-size:13px;font-weight:600;line-height:1;padding:7px 10px;border-radius:14px;white-space:nowrap}
+.ok .tag{background:var(--p-ok);color:var(--p-okink)}.soon .tag{background:var(--p-soon);color:var(--p-soonink)}.bad .tag{background:var(--p-bad);color:var(--p-badink)}.redo .tag{background:var(--p-check);color:var(--p-checkink)}.none .tag{background:var(--p-none);color:var(--p-noneink)}
+.item .acts,#shop .acts{margin:6px 0 0;flex-wrap:nowrap}
+.acts button{border:0;background:var(--p-none);border-radius:22px}
+.step{gap:2px}
+.step b{min-width:32px}
+.list{font-size:15px;font-weight:600;white-space:nowrap}
+.acts .on{background:var(--go);color:var(--on)}
+.x{width:44px;padding:0}
+.tick{margin-top:22px;border-radius:50%}
+nav{background:linear-gradient(transparent,var(--bg) 45%);border:0;padding-top:28px;pointer-events:none}
+nav>div{align-items:center;justify-content:space-between;gap:12px}
+nav button{pointer-events:auto}
+.tabs{display:flex;flex:1;max-width:280px;background:var(--card);border-radius:30px;padding:5px;box-shadow:0 4px 20px rgba(20,30,60,.14)}
+.tabs button{border-radius:25px;font-size:16px}
+nav .main{flex:none;width:60px;height:60px;border-radius:50%;padding:0;background:var(--fab);color:var(--fabink);display:grid;place-items:center;box-shadow:0 4px 20px rgba(20,30,60,.25)}
+dialog{border-radius:28px 28px 0 0}
+dialog h2{color:var(--ink)}
+nav .main{border:0}
+#chips{padding-bottom:16px;margin-bottom:-12px}
+.field,.file,dialog button{border-radius:16px}
+.box{border:0;border-radius:22px;background:var(--card);box-shadow:var(--shade)}
+.box .field,.box .file,.box button{background:var(--bg)}
+.pasteRow{display:flex;gap:8px}
+.pasteRow button{flex:none;font-weight:600}
+#toast{bottom:calc(env(safe-area-inset-bottom) + 92px);border-radius:18px}
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="title">Pantry</h1><button id="more" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="3"/><circle cx="9" cy="16" r="3"/></svg></button></header>
+  <p class="soft" id="summary"></p>
+  <section id="pantry">
+    <div class="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg><input id="search" type="search" placeholder="Search items" aria-label="Search items" autocomplete="off"></div>
+    <div id="chips"></div>
+    <div id="items"></div>
+  </section>
+  <section id="shop" hidden></section>
+</main>
+<nav><div>
+  <div class="tabs"><button id="tabPantry">Pantry</button><button id="tabShop">Next week</button></div>
+  <button id="add" class="main" aria-label="Add item"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+</div></nav>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><form id="form">
+  <h2 id="sheetTitle">Add item</h2>
+  <label class="f"><span>Item name</span><input class="field" id="name" required maxlength="80" autocomplete="off" placeholder="e.g. Eggs"></label>
+  <div class="photo">
+    <div class="pic" id="preview"></div>
+    <div class="row"><label class="file">Add photo<input type="file" id="photoFile" accept="image/*"></label><button type="button" id="photoClear">Remove photo</button></div>
+  </div>
+  <div class="two">
+    <label class="f"><span>Category</span><select class="field" id="cat"></select></label>
+    <label class="f"><span>Quantity</span><input class="field" id="qty" type="number" inputmode="decimal" min="0" step="any" required></label>
+  </div>
+  <label class="f"><span>Buy from</span><select class="field" id="store"></select></label>
+  <div class="box">
+    <label class="lab" for="scan">Read date from pack</label>
+    <div class="pasteRow"><input class="field" id="scan" autocomplete="off" placeholder="Type 311226, or paste"><button type="button" id="paste">Paste</button></div>
+    <div id="readout" class="soft" role="status">Copy the date with your Camera app, then tap Paste. Or just type the numbers.</div>
+    <label class="f"><span>Expiry date</span><input class="field" id="exp" type="date"></label>
+    <div class="row"><label class="file">Photo of date<input type="file" id="dateFile" accept="image/*"></label><button type="button" id="dateClear">Remove photo</button></div>
+    <img id="dateImg" alt="Photo of the expiry date" hidden>
+    <p class="soft" id="dateHint" style="margin-top:8px" hidden>Set the date as well, so this item can be highlighted.</p>
+  </div>
+  <label class="check"><input type="checkbox" id="onList">Put on next week's purchase list</label>
+  <div class="end"><button type="button" id="cancel">Cancel</button><button class="main">Save</button></div>
+  <button type="button" id="del" class="danger" style="width:100%;margin-top:12px">Delete item</button>
+</form></dialog>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <h2 id="setTitle">Settings</h2>
+  <label class="f"><span>Highlight items expiring within</span><select class="field" id="days"><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
+  <p class="lab">Backup</p>
+  <div class="row"><button id="export">Export backup</button><label class="file">Import backup<input type="file" id="importFile" accept=".json,application/json"></label></div>
+  <p class="soft" style="margin:12px 0 20px">Everything is kept only on this phone. Export a backup now and then.</p>
+  <p class="soft" id="offline" role="status" style="margin-bottom:16px">Preparing offline use…</p>
+  <button class="main" id="setDone" style="width:100%">Done</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+// Change these two lists to rename or add categories and shops.
+const CATS = {'Seasonings':'🧂','Fridge':'🧊','Meat':'🥩','Vegetables':'🥬','Seafood':'🐟','Household':'🧻','Drinks':'🥤','Snacks':'🍪'};
+const STORES = ['Supermarket', 'K Supermarket'];
+// First match wins, so specific words come before general ones.
+const PICS = [
+  [/eggplant|aubergine|茄子/,'🍆'],[/ice ?cream|雪糕/,'🍨'],[/pineapple|菠蘿/,'🍍'],[/kimchi|泡菜/,'🥬'],[/ramen|noodle|udon|pasta|spaghetti|麵|面/,'🍜'],
+  [/dumpling|mandu|gyoza|餃/,'🥟'],[/popcorn|爆谷/,'🍿'],[/potato chip|crisps|chips|薯片/,'🍟'],[/sweet potato|番薯/,'🍠'],[/sushi|seaweed|nori|gim\b|紫菜/,'🍙'],
+  [/toilet|tissue|paper towel|kitchen roll|紙巾|廁紙/,'🧻'],[/toothbrush|toothpaste|牙刷|牙膏/,'🪥'],[/shampoo|conditioner|lotion|洗頭/,'🧴'],[/detergent|laundry|洗衣/,'🧺'],[/soap|dish ?wash|洗潔精|梘/,'🧼'],[/sponge|海綿/,'🧽'],[/batter(y|ies)\b|電池/,'🔋'],[/bin bag|garbage|trash|垃圾袋/,'🗑️'],
+  [/soy sauce|sauce|vinegar|豉油|醬|醋/,'🫙'],[/olive oil|\boil\b|油/,'🫒'],[/honey|蜜糖/,'🍯'],[/chil+i|gochu|pepper paste|辣椒/,'🌶️'],[/bell pepper|capsicum|甜椒/,'🫑'],[/\bsalt|sugar|pepper|鹽|糖|胡椒/,'🧂'],
+  [/butter|牛油(?!果)/,'🧈'],[/cheese|芝士/,'🧀'],[/yogh?urt|乳酪/,'🥣'],[/milk|奶/,'🥛'],[/\beggs?\b|蛋/,'🥚'],[/tofu|豆腐/,'⬜'],
+  [/bacon|煙肉/,'🥓'],[/sausage|\bham\b|hot ?dog|腸|火腿/,'🌭'],[/chicken|turkey|雞/,'🍗'],[/pork|\bribs?\b|豬/,'🍖'],[/beef|steak|lamb|牛|羊/,'🥩'],
+  [/prawn|shrimp|蝦/,'🦐'],[/crab|蟹/,'🦀'],[/lobster|龍蝦/,'🦞'],[/squid|calamari|魷/,'🦑'],[/octopus|八爪/,'🐙'],[/oyster|clam|scallop|mussel|蠔|蜆|帶子/,'🦪'],[/salmon|tuna|\bcod\b|fish|魚/,'🐟'],
+  [/avocado|牛油果/,'🥑'],[/broccoli|西蘭花/,'🥦'],[/carrot|紅蘿蔔|甘筍/,'🥕'],[/cucumber|青瓜/,'🥒'],[/tomato|番茄/,'🍅'],[/potato|薯/,'🥔'],[/spring onion|scallion|葱|蔥/,'🌿'],[/onion|洋葱|洋蔥/,'🧅'],[/garlic|蒜/,'🧄'],[/ginger|薑/,'🫚'],[/mushroom|菇/,'🍄'],[/\bcorn\b|粟米/,'🌽'],[/\bpeas?\b|豆角/,'🫛'],[/bean|豆/,'🫘'],[/lettuce|cabbage|spinach|choy|choi|kale|菜/,'🥬'],
+  [/juice|橙汁|果汁/,'🧃'],[/coffee|咖啡/,'☕'],[/\btea\b|茶/,'🍵'],[/beer|啤/,'🍺'],[/wine|紅酒|白酒/,'🍷'],[/soju|sake|燒酒|清酒/,'🍶'],[/water|水/,'💧'],[/cola|coke|soda|汽水|可樂/,'🥤'],
+  [/apple|蘋果/,'🍎'],[/banana|香蕉/,'🍌'],[/orange|mandarin|橙|柑/,'🍊'],[/lemon|lime|檸檬/,'🍋'],[/grape|提子/,'🍇'],[/strawberr|士多啤梨/,'🍓'],[/blueberr|藍莓/,'🫐'],[/watermelon|西瓜/,'🍉'],[/mango|芒果/,'🥭'],[/peach|桃/,'🍑'],[/pear|梨/,'🍐'],
+  [/bread|toast|包/,'🍞'],[/\brice\b|米|飯/,'🍚'],[/chocolate|朱古力/,'🍫'],[/candy|sweets|gumm/,'🍬'],[/cookie|biscuit|曲奇|餅/,'🍪'],[/cake|蛋糕/,'🍰'],[/\bnuts?\b|peanut|almond|花生|果仁/,'🥜'],[/cereal|oat|麥/,'🥣']
+];
+const $ = id => document.getElementById(id);
+let items = [], view = 'pantry', filter = 'All', editing = null, draft = {};
+let days = 7;
+try { days = +localStorage.getItem('pantry-days') || 7; } catch (e) {}
+
+/* ---------- storage ---------- */
+let db;
+const openDb = () => new Promise((ok, no) => {
+  const r = indexedDB.open('home-pantry', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('items', {keyPath: 'id'});
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => no(r.error);
+});
+const write = fn => new Promise((ok, no) => {
+  const t = db.transaction('items', 'readwrite');
+  fn(t.objectStore('items'));
+  t.oncomplete = ok;
+  t.onerror = t.onabort = () => no(t.error);
+});
+const readAll = () => new Promise((ok, no) => {
+  const r = db.transaction('items').objectStore('items').getAll();
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => no(r.error);
+});
+async function save(...list) {
+  try { await write(s => list.forEach(i => s.put(i))); }
+  catch (e) { alert("Couldn't save. Your phone may be low on space. Export a backup before closing the app."); return false; }
+  finally { render(); }
+  return true;
+}
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const left = iso => Math.round((Date.parse(iso) - Date.parse(today())) / 864e5);
+const nice = iso => new Date(iso + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+// Returns every sensible reading of a printed date, best guess first.
+function readDate(raw) {
+  const s = raw.toUpperCase(), out = [];
+  const add = (y, m, d) => {
+    y = +y; m = +m; d = +d;
+    if (y < 100) y += 2000;
+    if (m < 1 || m > 12) return;
+    const last = new Date(y, m, 0).getDate();
+    if (!d) d = last;
+    if (d > last) return;
+    const iso = `${y}-${pad(m)}-${pad(d)}`, n = left(iso);
+    if (n > -730 && n < 3650 && !out.includes(iso)) out.push(iso);
+  };
+  const M = '(' + MON.join('|') + ')[A-Z]*', S = '\\s*[-./ ]?\\s*';
+  let m;
+  if (m = s.match(new RegExp('(\\d{1,2})' + S + M + S + '(\\d{4}|\\d{2})(?!\\d)'))) add(m[3], MON.indexOf(m[2]) + 1, m[1]);
+  else if (m = s.match(new RegExp(M + '[-./ ]*(\\d{1,2})[ ,./-]+(\\d{4})'))) add(m[3], MON.indexOf(m[1]) + 1, m[2]);
+  else if (m = s.match(new RegExp(M + S + '(\\d{4})'))) add(m[2], MON.indexOf(m[1]) + 1, 0);
+  else if (m = s.match(/(\d{4})\s*[-./年년 ]\s*(\d{1,2})\s*[-./月월 ]\s*(\d{1,2})/)) add(m[1], m[2], m[3]);
+  else if (m = s.match(/(\d{1,2})\s*[-./ ]\s*(\d{1,2})\s*[-./ ]\s*(\d{4})/)) { add(m[3], m[2], m[1]); add(m[3], m[1], m[2]); }
+  else if (m = s.match(/(\d{1,2})\s*[-./ ]\s*(\d{1,2})\s*[-./ ]\s*(\d{2})(?!\d)/)) { add(m[3], m[2], m[1]); add(m[1], m[2], m[3]); add(m[3], m[1], m[2]); }
+  else if (m = s.match(/(?<!\d)(20\d\d)(\d\d)(\d\d)(?!\d)/)) add(m[1], m[2], m[3]);
+  else if (m = s.match(/(?<!\d)(\d\d)(\d\d)(20\d\d)(?!\d)/)) add(m[3], m[2], m[1]);
+  else if (m = s.match(/(?<!\d)(\d\d)(\d\d)(\d\d)(?!\d)/)) { add(m[3], m[2], m[1]); add(m[1], m[2], m[3]); }
+  else if (m = s.match(/(\d{4})\s*[-./]\s*(\d{1,2})/)) add(m[1], m[2], 0);
+  else if (m = s.match(/(\d{1,2})\s*[-./]\s*(\d{4})/)) add(m[2], m[1], 0);
+  const odd = i => left(i) > 1095 || left(i) < -90 ? 1 : 0;
+  return out.sort((a, b) => odd(a) - odd(b));
+}
+// k: tag colour, t: tag text, c: set when the item needs attention.
+// Reads copied label text that may hold several dates: expiry wording wins, then the later date.
+function readLabel(raw) {
+  const groups = raw.split(/[\r\n]+|(?=\bEXP|\bBEST|\bUSE BY|\bBBE?\b)/i)
+    .map(l => ({key: /EXP|BEST|USE BY|\bBBE?\b|到期|此日期|食用|賞味|消費期限|유통|소비|까지/i.test(l) ? 1 : 0, opts: readDate(l)})).filter(g => g.opts.length);
+  groups.sort((a, b) => b.key - a.key || b.opts[0].localeCompare(a.opts[0]));
+  const out = groups.flatMap(g => g.opts);
+  return [...new Set(out.length ? out : readDate(raw.replace(/\s+/g, ' ')))].slice(0, 4);
+}
+function status(i) {
+  if (!i.qty) return {k: 'none', t: 'Out of stock'};
+  if (i.needsDate) return {k: 'redo', c: 1, t: 'Check date'};
+  if (!i.exp) return {k: 'none', t: i.datePhoto ? 'See photo' : 'No date'};
+  const n = left(i.exp);
+  if (n < 0) return {k: 'bad', c: 1, t: 'Expired'};
+  if (n === 0) return {k: 'bad', c: 1, t: 'Today'};
+  return {k: n <= days ? 'soon' : 'ok', c: n <= days, t: n > 60 ? `${Math.floor(n / 30.4)} months left` : `${n} day${n > 1 ? 's' : ''} left`};
+}
+
+/* ---------- drawing ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props) k.startsWith('aria') ? e.setAttribute(k, props[k]) : e[k] = props[k];
+  e.append(...kids);
+  return e;
+}
+const autoPic = (name, cat) => (PICS.find(p => p[0].test(name.toLowerCase())) || [0, CATS[cat] || '🍽️'])[1];
+const picture = i => i.photo ? h('img', {src: i.photo, alt: ''}) : autoPic(i.name, i.cat);
+const r2 = n => Math.round(n * 100) / 100;
+function stepper(i, key, min) {
+  const change = d => { i[key] = Math.max(min, r2(i[key] + d)); save(i); };
+  return h('div', {className: 'step'},
+    h('button', {textContent: '−', 'aria-label': `Less ${i.name}`, onclick: () => change(-1)}),
+    h('b', {textContent: i[key]}),
+    h('button', {textContent: '+', 'aria-label': `More ${i.name}`, onclick: () => change(1)}));
+}
+const tile = i => 'pic t' + Object.keys(CATS).indexOf(i.cat);
+function pantryRow(i) {
+  const s = status(i);
+  return h('article', {className: 'item ' + s.k},
+    h('button', {className: tile(i), 'aria-label': `Edit ${i.name}`, onclick: () => edit(i)}, picture(i)),
+    h('div', {className: 'body'},
+      h('div', {className: 'top'}, h('button', {className: 'name', textContent: i.name, onclick: () => edit(i)}), h('span', {className: 'tag', textContent: s.t})),
+      h('p', {className: 'soft', textContent: i.store + (i.qty && i.exp ? ` · ${nice(i.exp)}` : '')}),
+      h('div', {className: 'acts'}, stepper(i, 'qty', 0),
+        h('button', {className: 'list' + (i.onList ? ' on' : ''), textContent: i.onList ? '✓ Listed' : '+ List', 'aria-pressed': !!i.onList, 'aria-label': `Buy ${i.name} next week`,
+          onclick: () => { i.onList = !i.onList; i.got = false; i.buyQty = 1; save(i).then(ok => ok && toast(i.onList ? `${i.name} added to next week's list.` : `${i.name} removed from next week's list.`)); }}))));
+}
+function shopRow(i) {
+  return h('article', {className: 'item' + (i.got ? ' got' : '')},
+    h('input', {type: 'checkbox', className: 'tick', checked: !!i.got, 'aria-label': `Bought ${i.name}`, onchange: e => { i.got = e.target.checked; save(i); }}),
+    h('button', {className: tile(i), 'aria-label': `Edit ${i.name}`, onclick: () => edit(i)}, picture(i)),
+    h('div', {className: 'body'},
+      h('button', {className: 'name', textContent: i.name, onclick: () => edit(i)}),
+      h('p', {className: 'soft', textContent: `${i.cat}, ${i.qty} at home`}),
+      h('div', {className: 'acts'}, stepper(i, 'buyQty', 1),
+        h('button', {className: 'x', textContent: '✕', 'aria-label': `Remove ${i.name} from list`, onclick: () => { i.onList = i.got = false; save(i); }}))));
+}
+const byDate = (a, b) => (a.exp || '9999').localeCompare(b.exp || '9999') || a.name.localeCompare(b.name);
+function render() {
+  const soon = items.filter(i => status(i).c), list = items.filter(i => i.onList), shop = view === 'shop';
+  $('pantry').hidden = shop; $('shop').hidden = !shop;
+  $('title').textContent = shop ? 'Next week' : 'Pantry';
+  $('tabPantry').setAttribute('aria-current', shop ? 'false' : 'page');
+  $('tabShop').setAttribute('aria-current', shop ? 'page' : 'false');
+  $('tabShop').textContent = 'Next week' + (list.length ? ` (${list.length})` : '');
+  if (shop) {
+    const got = list.filter(i => i.got);
+    $('summary').textContent = list.length ? `${got.length} of ${list.length} bought` : 'Purchase list';
+    const out = [];
+    for (const st of STORES) {
+      const l = list.filter(i => i.store === st).sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+      if (l.length) out.push(h('h2', {textContent: st}), ...l.map(shopRow));
+    }
+    if (!list.length) out.push(h('p', {className: 'empty', textContent: 'Nothing to buy yet. Tap "+ List" on a pantry item, or the + button for something new.'}));
+    if (got.length) out.push(h('button', {className: 'main', style: 'width:100%;margin-top:12px', textContent: `Move ${got.length} bought to pantry`, onclick: finish}));
+    $('shop').replaceChildren(...out);
+    return;
+  }
+  $('summary').textContent = !items.length ? 'What you have at home' : `${items.length} item${items.length > 1 ? 's' : ''}` + (soon.length ? `, ${soon.length} to check or use soon` : ', nothing expiring soon');
+  const scroll = $('chips').scrollLeft;
+  $('chips').replaceChildren(...['All', 'Use soon', ...Object.keys(CATS)].map(c =>
+    h('button', {className: 'pill', textContent: c === 'Use soon' ? `Use soon (${soon.length})` : c, 'aria-pressed': c === filter, onclick: () => { filter = c; render(); }})));
+  $('chips').scrollLeft = scroll;
+  const q = $('search').value.trim().toLowerCase();
+  const shown = items.filter(i => (filter === 'All' || (filter === 'Use soon' ? status(i).c : i.cat === filter)) && i.name.toLowerCase().includes(q)).sort(byDate);
+  const out = [];
+  if (filter === 'Use soon') out.push(h('div', {style: 'height:12px'}), ...shown.map(pantryRow));
+  else for (const c in CATS) {
+    const l = shown.filter(i => i.cat === c);
+    if (l.length) out.push(h('h2', {textContent: c}), ...l.map(pantryRow));
+  }
+  if (!shown.length) out.push(h('p', {className: 'empty', textContent: !items.length ? 'Your pantry is empty. Tap the + button to record your first item.' : q ? 'No item matches that search.' : filter === 'Use soon' ? 'Nothing is expiring soon.' : `Nothing in ${filter} yet.`}));
+  $('items').replaceChildren(...out);
+}
+let timer;
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(timer); timer = setTimeout(() => $('toast').hidden = true, 4000); }
+async function finish() {
+  const got = items.filter(i => i.onList && i.got);
+  got.forEach(i => {
+    if (!i.qty) { i.exp = ''; i.datePhoto = ''; }
+    i.qty = r2(i.qty + i.buyQty);
+    i.needsDate = i.cat !== 'Household';
+    i.onList = i.got = false;
+  });
+  view = 'pantry';
+  if (await save(...got)) toast('Added to your pantry. Tap an item to set its new expiry date.');
+}
+
+/* ---------- add and edit ---------- */
+for (const c in CATS) $('cat').append(new Option(c));
+STORES.forEach(s => $('store').append(new Option(s)));
+function drawDraft() {
+  $('preview').className = tile({cat: $('cat').value});
+  $('preview').replaceChildren(picture({photo: draft.photo, name: $('name').value, cat: $('cat').value}));
+  $('photoClear').hidden = !draft.photo;
+  $('dateClear').hidden = $('dateImg').hidden = !draft.datePhoto;
+  if (draft.datePhoto) $('dateImg').src = draft.datePhoto; else $('dateImg').removeAttribute('src');
+  $('dateHint').hidden = !draft.datePhoto || !!$('exp').value;
+}
+const HELP = $('readout').textContent;
+function edit(i) {
+  editing = i || null;
+  const v = i || {name: '', cat: CATS[filter] ? filter : 'Fridge', qty: view === 'shop' ? 0 : 1, store: STORES[0], exp: '', onList: view === 'shop'};
+  draft = {photo: v.photo || '', datePhoto: v.datePhoto || ''};
+  $('sheetTitle').textContent = i ? 'Edit item' : 'Add item';
+  for (const k of ['name', 'cat', 'qty', 'store', 'exp']) $(k).value = v[k];
+  $('onList').checked = !!v.onList;
+  $('scan').value = '';
+  $('readout').textContent = HELP;
+  $('del').hidden = !i;
+  drawDraft();
+  $('sheet').showModal();
+  $('sheet').scrollTop = 0;
+}
+$('name').oninput = $('cat').onchange = $('exp').onchange = drawDraft;
+function useText(raw) {
+  const t = raw.trim();
+  if (!t) { $('readout').textContent = HELP; return; }
+  const opts = readLabel(t);
+  if (!opts.length) { $('readout').textContent = "Can't read a date there yet. You can pick it in the box below."; return; }
+  const pick = iso => {
+    $('exp').value = iso;
+    $('readout').replaceChildren(`Set to ${nice(iso)}. Check it matches the pack.`, h('br', {}),
+      ...opts.filter(o => o !== iso).map(o => h('button', {type: 'button', textContent: `Use ${nice(o)}`, onclick: () => pick(o)})));
+    drawDraft();
+  };
+  pick(opts[0]);
+}
+const fillText = t => { $('scan').value = t.replace(/\s+/g, ' ').trim().slice(0, 200); useText(t); };
+$('scan').oninput = () => useText($('scan').value);
+$('scan').onpaste = e => { const t = e.clipboardData && e.clipboardData.getData('text'); if (t) { e.preventDefault(); fillText(t); } };
+$('paste').onclick = async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (t.trim()) fillText(t); else $('readout').textContent = 'Nothing copied yet. Copy the date in your Camera app first.';
+  } catch (e) { $('scan').focus(); $('readout').textContent = 'Tap and hold the box, then choose Paste.'; }
+};
+function shrink(file, max) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = h('canvas', {width: Math.max(1, Math.round(img.naturalWidth * k)), height: Math.max(1, Math.round(img.naturalHeight * k))});
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', .8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(); };
+    img.src = url;
+  });
+}
+const takePhoto = (key, max) => async e => {
+  const f = e.target.files[0], d = draft;
+  e.target.value = '';
+  if (!f) return;
+  try { d[key] = await shrink(f, max); if (d === draft) drawDraft(); }
+  catch (err) { alert("That photo couldn't be opened. Try another one."); }
+};
+$('photoFile').onchange = takePhoto('photo', 400);
+$('dateFile').onchange = takePhoto('datePhoto', 1000);
+$('photoClear').onclick = () => { draft.photo = ''; drawDraft(); };
+$('dateClear').onclick = () => { draft.datePhoto = ''; drawDraft(); };
+$('cancel').onclick = () => $('sheet').close();
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('name').value.trim();
+  if (!name) { $('name').value = ''; $('name').reportValidity(); return; }
+  const old = editing || {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), buyQty: 1, got: false};
+  const onList = $('onList').checked;
+  const next = {...old, ...draft, name, cat: $('cat').value, qty: r2(+$('qty').value), store: $('store').value, exp: $('exp').value, onList, got: onList && old.got, needsDate: false};
+  if (editing) items[items.indexOf(editing)] = next; else items.push(next);
+  editing = next;
+  if (await save(next)) $('sheet').close();
+};
+$('del').onclick = async () => {
+  if (!confirm(`Delete ${editing.name}?`)) return;
+  const id = editing.id;
+  try { await write(s => s.delete(id)); } catch (e) { alert("Couldn't delete that item. Try again."); return; }
+  items = items.filter(i => i.id !== id);
+  $('sheet').close();
+  render();
+};
+
+/* ---------- settings and backup ---------- */
+$('more').onclick = () => { $('days').value = days; $('settings').showModal(); };
+$('setDone').onclick = () => $('settings').close();
+$('days').onchange = e => { days = +e.target.value; try { localStorage.setItem('pantry-days', days); } catch (err) {} render(); };
+$('export').onclick = async () => {
+  const file = new File([JSON.stringify({app: 'home-pantry', items})], `pantry-backup-${today()}.json`, {type: 'application/json'});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    try { await navigator.share({files: [file]}); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = h('a', {href: URL.createObjectURL(file), download: file.name});
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+const img = v => typeof v === 'string' && v.startsWith('data:image/') ? v : '';
+const num = (v, d) => Number.isFinite(+v) && +v >= 0 ? +v : d;
+$('importFile').onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  let list;
+  try {
+    const d = JSON.parse(await f.text());
+    if (d.app !== 'home-pantry' || !Array.isArray(d.items)) throw 0;
+    list = d.items.filter(i => i && typeof i.name === 'string').map((i, n) => ({
+      id: String(i.id || 'i' + n), name: i.name.slice(0, 80), cat: i.cat in CATS ? i.cat : 'Fridge', store: STORES.includes(i.store) ? i.store : STORES[0],
+      qty: num(i.qty, 0), buyQty: num(i.buyQty, 1) || 1, exp: /^\d{4}-\d\d-\d\d$/.test(i.exp) ? i.exp : '', photo: img(i.photo), datePhoto: img(i.datePhoto),
+      onList: !!i.onList, got: !!i.got, needsDate: !!i.needsDate}));
+  } catch (err) { alert("That file isn't a pantry backup."); return; }
+  if (!confirm(`Replace everything here with the ${list.length} items in this backup?`)) return;
+  try { await write(s => { s.clear(); list.forEach(i => s.put(i)); }); } catch (err) { alert("Couldn't import. Your current items are unchanged."); return; }
+  items = list;
+  render();
+  $('settings').close();
+  toast('Backup imported.');
+};
+
+/* ---------- start ---------- */
+$('search').oninput = render;
+$('tabPantry').onclick = () => { view = 'pantry'; render(); scrollTo(0, 0); };
+$('tabShop').onclick = () => { view = 'shop'; render(); scrollTo(0, 0); };
+$('add').onclick = () => edit();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && db) render(); });
+(async () => {
+  try { db = await openDb(); items = await readAll(); render(); }
+  catch (e) { $('summary').textContent = "Storage isn't available. Turn off Private Browsing and open the app again."; $('add').disabled = true; }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+})();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+    .then(() => { $('offline').textContent = '✓ Ready to use offline'; })
+    .catch(() => { $('offline').textContent = 'Offline use is not ready. Check that sw.js was uploaded.'; });
+} else $('offline').textContent = 'Open the https address to use this offline.';
+</script>
+</body>
+</html>
