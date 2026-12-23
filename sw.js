@@ -1,5 +1,5 @@
 // After changing the app, raise the version number so the phone fetches the new files.
-const CACHE = 'my-list-app-v4';
+const CACHE = 'my-list-app-v5';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon.png'];
 
 self.addEventListener('install', e => {

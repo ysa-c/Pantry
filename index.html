@@ -100,11 +100,11 @@ h2{font-size:17px;color:var(--soft);margin:24px 0 10px}
 .item{border:0;border-radius:24px;padding:12px;gap:14px;margin-bottom:12px;box-shadow:var(--shade)}
 .pic{width:88px;height:88px;border-radius:22px;font-size:46px}
 #shop .pic{width:72px;height:72px;font-size:38px}
-.t0{background:#fbe9d2}.t1{background:#dcebfb}.t2{background:#fbdedc}.t3{background:#dcf1e0}.t4{background:#d6eff1}.t5{background:#e7e4f8}.t6{background:#fdeac4}.t7{background:#f8e1ee}
+.t0{background:#dcf1e0}.t1{background:#fbdedc}.t2{background:#d6eff1}.t3{background:#dcebfb}.t4{background:#fbe9d2}.t5{background:#f8e1ee}.t6{background:#fdeac4}.t7{background:#e7e4f8}.t8{background:#fde0cf}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-top:2px}
 .top .name{flex:1;min-width:0}
 .tag{flex:none;font-size:13px;font-weight:600;line-height:1;padding:7px 10px;border-radius:14px;white-space:nowrap}
-.ok .tag{background:var(--p-ok);color:var(--p-okink)}.soon .tag{background:var(--p-soon);color:var(--p-soonink)}.bad .tag{background:var(--p-bad);color:var(--p-badink)}.redo .tag{background:var(--p-check);color:var(--p-checkink)}.none .tag{background:var(--p-none);color:var(--p-noneink)}
+.need .tag{background:var(--p-soon);color:var(--p-soonink)}.ok .tag{background:var(--p-ok);color:var(--p-okink)}.soon .tag{background:var(--p-soon);color:var(--p-soonink)}.bad .tag{background:var(--p-bad);color:var(--p-badink)}.redo .tag{background:var(--p-check);color:var(--p-checkink)}.none .tag{background:var(--p-none);color:var(--p-noneink)}
 .item .acts,#shop .acts{margin:6px 0 0;flex-wrap:nowrap}
 .acts button{border:0;background:var(--p-none);border-radius:22px}
 .step{gap:2px}
@@ -116,8 +116,30 @@ h2{font-size:17px;color:var(--soft);margin:24px 0 10px}
 nav{background:linear-gradient(transparent,var(--bg) 45%);border:0;padding-top:28px;pointer-events:none}
 nav>div{align-items:center;justify-content:space-between;gap:12px}
 nav button{pointer-events:auto}
-.tabs{display:flex;flex:1;max-width:280px;background:var(--card);border-radius:30px;padding:5px;box-shadow:0 4px 20px rgba(20,30,60,.14)}
-.tabs button{border-radius:25px;font-size:16px}
+.tabs{display:flex;flex:1;max-width:400px;min-width:0;background:var(--card);border-radius:30px;padding:5px;box-shadow:0 4px 20px rgba(20,30,60,.14)}
+.tabs button{flex:auto;border-radius:25px;font-size:15px}
+.plan{background:#14171f;color:#fff;border-radius:24px;padding:18px;margin-top:16px}
+@media(prefers-color-scheme:dark){.plan{background:#263250}}
+.plan p{font-size:14px;color:#c3c9d6}
+.plan strong{display:block;font-size:20px;line-height:1.3;margin:2px 0 14px;overflow-wrap:anywhere}
+.plan button{width:100%;min-height:48px;border:0;border-radius:24px;background:#fff;color:#14171f;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.rtag{display:inline-block;margin-top:4px}
+.sub{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.panel{background:var(--card);border-radius:24px;padding:4px 14px;box-shadow:var(--shade)}
+.line{display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 0}
+.line+.line{border-top:1px solid var(--line)}
+.line .pic,#shop .line .pic{width:48px;height:48px;border-radius:14px;font-size:26px}
+.line input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--go)}
+.line .grow{flex:1;min-width:0}
+.line .grow b{display:block;font-weight:600;overflow-wrap:anywhere}
+.ing{padding:12px 0;border-bottom:1px solid var(--line)}
+.ing .field{background:var(--bg)}
+.ing .step{flex:none}
+.ing .acts{margin:8px 0 0}
+.panel .field{border-radius:16px}
+.panel .acts button,.panel .plus{border:0;border-radius:22px;background:var(--p-none)}
+.panel .plus{width:100%;margin:12px 0;font-weight:600}
+textarea.field{padding:12px;min-height:96px;resize:vertical;font:inherit;color:inherit}
 nav .main{flex:none;width:60px;height:60px;border-radius:50%;padding:0;background:var(--fab);color:var(--fabink);display:grid;place-items:center;box-shadow:0 4px 20px rgba(20,30,60,.25)}
 dialog{border-radius:28px 28px 0 0}
 dialog h2{color:var(--ink)}
@@ -140,10 +162,11 @@ nav .main{border:0}
     <div id="chips"></div>
     <div id="items"></div>
   </section>
+  <section id="recipes" hidden></section>
   <section id="shop" hidden></section>
 </main>
 <nav><div>
-  <div class="tabs"><button id="tabPantry">Pantry</button><button id="tabShop">Next week</button></div>
+  <div class="tabs"><button id="tabPantry">Pantry</button><button id="tabRecipes">Recipes</button><button id="tabShop">Next week</button></div>
   <button id="add" class="main" aria-label="Add item"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
 </div></nav>
 
@@ -173,6 +196,22 @@ nav .main{border:0}
   <button type="button" id="del" class="danger" style="width:100%;margin-top:12px">Delete item</button>
 </form></dialog>
 
+<dialog id="rsheet" aria-labelledby="rTitle"><form id="rform">
+  <h2 id="rTitle">Add recipe</h2>
+  <label class="f"><span>Recipe name</span><input class="field" id="rname" required maxlength="80" autocomplete="off" placeholder="e.g. Kimchi stew"></label>
+  <div class="photo">
+    <div class="pic t4" id="rpreview"></div>
+    <div class="row"><label class="file">Add photo<input type="file" id="rphotoFile" accept="image/*"></label><button type="button" id="rphotoClear">Remove photo</button></div>
+  </div>
+  <p class="lab">Ingredients</p>
+  <div class="panel f"><div id="ings"></div><button type="button" class="plus" id="ingAdd">+ Add ingredient</button></div>
+  <label class="f"><span>Method or link</span><textarea class="field" id="rnotes" maxlength="10000" placeholder="Steps, or paste a recipe link"></textarea></label>
+  <a id="rlink" class="soft" target="_blank" rel="noopener" style="display:block;margin:-4px 0 16px;color:var(--go);overflow-wrap:anywhere" hidden></a>
+  <div class="end"><button type="button" id="rcancel">Cancel</button><button class="main">Save</button></div>
+  <button type="button" id="rdel" class="danger" style="width:100%;margin-top:12px">Delete recipe</button>
+</form></dialog>
+<datalist id="names"></datalist>
+
 <dialog id="settings" aria-labelledby="setTitle">
   <h2 id="setTitle">Settings</h2>
   <label class="f"><span>Highlight items expiring within</span><select class="field" id="days"><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
@@ -186,52 +225,66 @@ nav .main{border:0}
 
 <script>
 // Change these two lists to rename or add categories and shops.
-const CATS = {'Seasonings':'🧂','Fridge':'🧊','Meat':'🥩','Vegetables':'🥬','Seafood':'🐟','Household':'🧻','Drinks':'🥤','Snacks':'🍪'};
-const STORES = ['Supermarket', 'K Supermarket'];
+const CATS = {'Vegetables & Fruit':'🥬','Meat':'🥩','Seafood':'🐟','Eggs, Dairy & Tofu':'🥚','Rice, Noodles & Cans':'🍚','Snacks':'🍪','Drinks':'🥤','Household':'🧻','Seasonings':'🧂'};
+const STORES = ['Supermarket', 'K Supermarket', 'Online'];
 // First match wins, so specific words come before general ones.
 const PICS = [
-  [/eggplant|aubergine|茄子/,'🍆'],[/ice ?cream|雪糕/,'🍨'],[/pineapple|菠蘿/,'🍍'],[/kimchi|泡菜/,'🥬'],[/ramen|noodle|udon|pasta|spaghetti|麵|面/,'🍜'],
+  [/eggplant|aubergine|茄子/,'🍆'],[/avocado|牛油果/,'🥑'],[/watermelon|西瓜/,'🍉'],[/ice ?cream|雪糕/,'🍨'],[/pineapple|菠蘿/,'🍍'],[/kimchi|泡菜/,'🥬'],[/ramen|noodle|udon|pasta|spaghetti|麵(?!包)|意粉/,'🍜'],
   [/dumpling|mandu|gyoza|餃/,'🥟'],[/popcorn|爆谷/,'🍿'],[/potato chip|crisps|chips|薯片/,'🍟'],[/sweet potato|番薯/,'🍠'],[/sushi|seaweed|nori|gim\b|紫菜/,'🍙'],
   [/toilet|tissue|paper towel|kitchen roll|紙巾|廁紙/,'🧻'],[/toothbrush|toothpaste|牙刷|牙膏/,'🪥'],[/shampoo|conditioner|lotion|洗頭/,'🧴'],[/detergent|laundry|洗衣/,'🧺'],[/soap|dish ?wash|洗潔精|梘/,'🧼'],[/sponge|海綿/,'🧽'],[/batter(y|ies)\b|電池/,'🔋'],[/bin bag|garbage|trash|垃圾袋/,'🗑️'],
-  [/soy sauce|sauce|vinegar|豉油|醬|醋/,'🫙'],[/olive oil|\boil\b|油/,'🫒'],[/honey|蜜糖/,'🍯'],[/chil+i|gochu|pepper paste|辣椒/,'🌶️'],[/bell pepper|capsicum|甜椒/,'🫑'],[/\bsalt|sugar|pepper|鹽|糖|胡椒/,'🧂'],
-  [/butter|牛油(?!果)/,'🧈'],[/cheese|芝士/,'🧀'],[/yogh?urt|乳酪/,'🥣'],[/milk|奶/,'🥛'],[/\beggs?\b|蛋/,'🥚'],[/tofu|豆腐/,'⬜'],
+  [/soy sauce|sauce|vinegar|豉油|醬|醋/,'🫙'],[/olive oil|\boil\b|(?<!牛)油/,'🫒'],[/honey|蜜糖/,'🍯'],[/chil+i|gochu|pepper paste|辣椒/,'🌶️'],[/bell pepper|capsicum|甜椒/,'🫑'],[/\bsalt|sugar|pepper|鹽|糖|胡椒/,'🧂'],
+  [/butter|牛油(?!果)/,'🧈'],[/cheese|芝士/,'🧀'],[/yogh?urt|乳酪/,'🥛'],[/milk|奶/,'🥛'],[/\beggs?\b|蛋(?!糕)/,'🥚'],[/tofu|豆腐/,'🫕'],
   [/bacon|煙肉/,'🥓'],[/sausage|\bham\b|hot ?dog|腸|火腿/,'🌭'],[/chicken|turkey|雞/,'🍗'],[/pork|\bribs?\b|豬/,'🍖'],[/beef|steak|lamb|牛|羊/,'🥩'],
   [/prawn|shrimp|蝦/,'🦐'],[/crab|蟹/,'🦀'],[/lobster|龍蝦/,'🦞'],[/squid|calamari|魷/,'🦑'],[/octopus|八爪/,'🐙'],[/oyster|clam|scallop|mussel|蠔|蜆|帶子/,'🦪'],[/salmon|tuna|\bcod\b|fish|魚/,'🐟'],
-  [/avocado|牛油果/,'🥑'],[/broccoli|西蘭花/,'🥦'],[/carrot|紅蘿蔔|甘筍/,'🥕'],[/cucumber|青瓜/,'🥒'],[/tomato|番茄/,'🍅'],[/potato|薯/,'🥔'],[/spring onion|scallion|葱|蔥/,'🌿'],[/onion|洋葱|洋蔥/,'🧅'],[/garlic|蒜/,'🧄'],[/ginger|薑/,'🫚'],[/mushroom|菇/,'🍄'],[/\bcorn\b|粟米/,'🌽'],[/\bpeas?\b|豆角/,'🫛'],[/bean|豆/,'🫘'],[/lettuce|cabbage|spinach|choy|choi|kale|菜/,'🥬'],
-  [/juice|橙汁|果汁/,'🧃'],[/coffee|咖啡/,'☕'],[/\btea\b|茶/,'🍵'],[/beer|啤/,'🍺'],[/wine|紅酒|白酒/,'🍷'],[/soju|sake|燒酒|清酒/,'🍶'],[/water|水/,'💧'],[/cola|coke|soda|汽水|可樂/,'🥤'],
-  [/apple|蘋果/,'🍎'],[/banana|香蕉/,'🍌'],[/orange|mandarin|橙|柑/,'🍊'],[/lemon|lime|檸檬/,'🍋'],[/grape|提子/,'🍇'],[/strawberr|士多啤梨/,'🍓'],[/blueberr|藍莓/,'🫐'],[/watermelon|西瓜/,'🍉'],[/mango|芒果/,'🥭'],[/peach|桃/,'🍑'],[/pear|梨/,'🍐'],
+  [/broccoli|西蘭花/,'🥦'],[/carrot|紅蘿蔔|甘筍/,'🥕'],[/cucumber|青瓜/,'🥒'],[/tomato|番茄/,'🍅'],[/potato|薯/,'🥔'],[/spring onion|scallion|葱|蔥/,'🌿'],[/onion|洋葱|洋蔥/,'🧅'],[/garlic|蒜/,'🧄'],[/ginger|薑/,'🫚'],[/mushroom|菇/,'🍄'],[/\bcorn\b|粟米/,'🌽'],[/\bpeas?\b|豆角/,'🫛'],[/bean|豆/,'🫘'],[/lettuce|cabbage|spinach|choy|choi|kale|菜/,'🥬'],
+  [/juice|橙汁|果汁/,'🧃'],[/coffee|咖啡/,'☕'],[/\btea\b|茶/,'🍵'],[/beer|啤/,'🍺'],[/wine|紅酒|白酒/,'🍷'],[/soju|sake|燒酒|清酒/,'🍶'],[/\bwater\b|水(?!果)/,'💧'],[/cola|coke|soda|汽水|可樂/,'🥤'],
+  [/apple|蘋果/,'🍎'],[/banana|香蕉/,'🍌'],[/orange|mandarin|橙|柑/,'🍊'],[/lemon|lime|檸檬/,'🍋'],[/grape|提子/,'🍇'],[/strawberr|士多啤梨/,'🍓'],[/blueberr|藍莓/,'🫐'],[/mango|芒果/,'🥭'],[/peach|桃/,'🍑'],[/pear|梨/,'🍐'],
   [/bread|toast|包/,'🍞'],[/\brice\b|米|飯/,'🍚'],[/chocolate|朱古力/,'🍫'],[/candy|sweets|gumm/,'🍬'],[/cookie|biscuit|曲奇|餅/,'🍪'],[/cake|蛋糕/,'🍰'],[/\bnuts?\b|peanut|almond|花生|果仁/,'🥜'],[/cereal|oat|麥/,'🥣']
 ];
+const KINDS = [['🍆🥑🍉🍍🥬🍠🫑🥦🥕🥒🍅🥔🌿🧅🧄🫚🍄🌽🫛🍎🍌🍊🍋🍇🍓🫐🥭🍑🍐', 0], ['🥓🌭🍗🍖🥩', 1], ['🦐🦀🦞🦑🐙🦪🐟', 2], ['🧈🧀🥛🥚🫕', 3], ['🍜🥟🍙🍞🍚🥣🫘', 4], ['🍨🍿🍟🍫🍬🍪🍰🥜', 5], ['🧃☕🍵🍺🍷🍶💧🥤', 6], ['🧻🪥🧴🧺🧼🧽🔋🗑️', 7], ['🫙🫒🍯🌶️🧂', 8]];
+// Works out a category from an item's name, or '' when unsure.
+function guessCat(name) {
+  const p = PICS.find(p => p[0].test(name.toLowerCase())), k = p && KINDS.find(k => k[0].includes(p[1]));
+  return /\b(can|canned|tin|tinned)\b|罐頭/i.test(name) ? 'Rice, Noodles & Cans' : k ? Object.keys(CATS)[k[1]] : '';
+}
+// Moves items saved under the first version's categories into the current ones.
+function fixCat(i) {
+  if (i.cat in CATS) return i;
+  const g = i.cat === 'Vegetables' ? 'Vegetables & Fruit' : guessCat(i.name);
+  return {...i, cat: g || 'Vegetables & Fruit', needsCat: !g};
+}
 const $ = id => document.getElementById(id);
-let items = [], view = 'pantry', filter = 'All', editing = null, draft = {};
+let items = [], recipes = [], skip = {}, view = 'pantry', filter = 'All', editing = null, draft = {};
 let days = 7;
 try { days = +localStorage.getItem('pantry-days') || 7; } catch (e) {}
 
 /* ---------- storage ---------- */
 let db;
 const openDb = () => new Promise((ok, no) => {
-  const r = indexedDB.open('home-pantry', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('items', {keyPath: 'id'});
-  r.onsuccess = () => ok(r.result);
+  const r = indexedDB.open('home-pantry', 2);
+  r.onupgradeneeded = () => ['items', 'recipes'].forEach(n => r.result.objectStoreNames.contains(n) || r.result.createObjectStore(n, {keyPath: 'id'}));
+  r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result); };
   r.onerror = () => no(r.error);
 });
 const write = fn => new Promise((ok, no) => {
-  const t = db.transaction('items', 'readwrite');
-  fn(t.objectStore('items'));
+  const t = db.transaction(['items', 'recipes'], 'readwrite');
+  fn(t.objectStore('items'), t.objectStore('recipes'));
   t.oncomplete = ok;
   t.onerror = t.onabort = () => no(t.error);
 });
-const readAll = () => new Promise((ok, no) => {
-  const r = db.transaction('items').objectStore('items').getAll();
+const readAll = name => new Promise((ok, no) => {
+  const r = db.transaction(name).objectStore(name).getAll();
   r.onsuccess = () => ok(r.result);
   r.onerror = () => no(r.error);
 });
-async function save(...list) {
-  try { await write(s => list.forEach(i => s.put(i))); }
+async function keep(fn) {
+  try { await write(fn); }
   catch (e) { alert("Couldn't save. Your phone may be low on space. Export a backup before closing the app."); return false; }
   finally { render(); }
   return true;
 }
+const save = (...list) => keep(s => list.forEach(i => s.put(i)));
+const saveRecipe = (...list) => keep((s, r) => list.forEach(i => r.put(i)));
 
 /* ---------- dates ---------- */
 const pad = n => String(n).padStart(2, '0');
@@ -278,6 +331,7 @@ function readLabel(raw) {
   return [...new Set(out.length ? out : readDate(raw.replace(/\s+/g, ' ')))].slice(0, 4);
 }
 function status(i) {
+  if (i.needsCat) return {k: 'redo', c: 1, t: 'Check category'};
   if (!i.qty) return {k: 'none', t: 'Out of stock'};
   if (i.needsDate) return {k: 'redo', c: 1, t: 'Check date'};
   if (!i.exp) return {k: 'none', t: i.datePhoto ? 'See photo' : 'No date'};
@@ -322,24 +376,173 @@ function shopRow(i) {
     h('button', {className: tile(i), 'aria-label': `Edit ${i.name}`, onclick: () => edit(i)}, picture(i)),
     h('div', {className: 'body'},
       h('button', {className: 'name', textContent: i.name, onclick: () => edit(i)}),
-      h('p', {className: 'soft', textContent: `${i.cat}, ${i.qty} at home`}),
+      h('p', {className: 'sub', textContent: forMeals(i) ? `For ${forMeals(i)}` : `${i.qty} at home`}),
       h('div', {className: 'acts'}, stepper(i, 'buyQty', 1),
         h('button', {className: 'x', textContent: '✕', 'aria-label': `Remove ${i.name} from list`, onclick: () => { i.onList = i.got = false; save(i); }}))));
 }
+/* ---------- recipes ---------- */
+const norm = t => t.toLowerCase().trim().replace(/\s+/g, ' ').replace(/ies$/, 'y').replace(/oes$/, 'o').replace(/([^s])s$/, '$1');
+const matches = name => items.filter(i => norm(i.name) === norm(name));
+const expired = i => !!i.exp && !i.needsDate && left(i.exp) < 0;
+const total = (l, k) => r2(l.reduce((n, i) => n + i[k], 0));
+const catOf = name => (matches(name)[0] || {}).cat || guessCat(name);
+// Adds up what the given recipes need and compares it with the pantry and the shopping list.
+function needs(list) {
+  const by = new Map();
+  for (const r of list) for (const g of r.ings) {
+    const k = norm(g.name), n = by.get(k) || {key: k, name: g.name, qty: 0, store: g.store};
+    n.qty = r2(n.qty + g.qty);
+    by.set(k, n);
+  }
+  return [...by.values()].map(n => {
+    const m = matches(n.name), have = total(m.filter(i => !expired(i)), 'qty'), old = total(m.filter(expired), 'qty');
+    const cat = catOf(n.name), season = cat === 'Seasonings';
+    const short = season ? (have > 0 ? 0 : 1) : Math.max(0, r2(n.qty - have));
+    const listed = total(m.filter(i => i.onList), 'buyQty');
+    return {...n, name: m[0] ? m[0].name : n.name, m, cat, short, buy: Math.max(0, Math.ceil(r2(short - listed))), listed,
+      why: season ? (have ? 'In your pantry' : 'Not at home') : `Need ${n.qty}, ` + (old && !have ? `the ${old} at home expired` : `have ${have}`)};
+  });
+}
+const planned = () => recipes.filter(r => r.planned);
+const forMeals = i => planned().filter(r => r.ings.some(g => norm(g.name) === norm(i.name))).map(r => r.name).join(', ');
+const recipePic = r => r.photo ? h('img', {src: r.photo, alt: ''}) : /stew|soup|hot ?pot|curry|湯|鍋|煲/i.test(r.name) ? '🍲' : (PICS.find(p => p[0].test(r.name.toLowerCase())) || [0, '🍽️'])[1];
+function recipeRow(r) {
+  const n = needs([r]).filter(x => x.short).length;
+  return h('article', {className: 'item ' + (n ? 'need' : 'ok')},
+    h('button', {className: 'pic t4', 'aria-label': `Edit ${r.name}`, onclick: () => editRecipe(r)}, recipePic(r)),
+    h('div', {className: 'body'},
+      h('button', {className: 'name', textContent: r.name, onclick: () => editRecipe(r)}),
+      h('span', {className: 'tag rtag', textContent: !r.ings.length ? 'No ingredients yet' : n ? `${n} of ${r.ings.length} missing` : 'All in stock'}),
+      h('div', {className: 'acts'},
+        r.planned ? h('button', {className: 'list', textContent: 'Cooked', 'aria-label': `Cooked ${r.name}`, onclick: () => cooked(r)}) : h('span', {}),
+        h('button', {className: 'list' + (r.planned ? ' on' : ''), textContent: r.planned ? '✓ Planned' : '+ Plan', 'aria-pressed': !!r.planned, 'aria-label': `Plan ${r.name} for next week`, onclick: () => { r.planned = !r.planned; saveRecipe(r); }}))));
+}
+function drawRecipes() {
+  const p = planned(), out = [];
+  $('summary').textContent = recipes.length ? `${recipes.length} recipe${recipes.length > 1 ? 's' : ''}, ${p.length} planned for next week` : 'Plan meals and check what you need';
+  if (p.length) {
+    const n = needs(p).filter(x => x.buy).length;
+    out.push(h('div', {className: 'plan need'}, h('p', {textContent: "Next week's meals"}), h('strong', {textContent: p.map(r => r.name).join(', ')}),
+      h('button', {onclick: () => { skip = {}; view = 'check'; render(); scrollTo(0, 0); }}, h('span', {textContent: 'Check pantry'}), h('span', {className: n ? 'tag' : 'soft', textContent: n ? `${n} to buy` : 'Nothing to add'}))));
+  }
+  if (!recipes.length) out.push(h('p', {className: 'empty', textContent: 'No recipes yet. Tap the + button to add your first one.'}));
+  else out.push(h('h2', {textContent: 'All recipes'}), ...[...recipes].sort((a, b) => !!b.planned - !!a.planned || a.name.localeCompare(b.name)).map(recipeRow));
+  $('recipes').replaceChildren(...out);
+}
+function drawCheck() {
+  const p = planned(), all = needs(p), out = [h('button', {textContent: '‹ Recipes', style: 'margin-top:12px;border-radius:22px;border:0;box-shadow:var(--shade)', onclick: () => { view = 'recipes'; render(); }})];
+  $('summary').textContent = p.length ? 'For ' + p.map(r => r.name).join(', ') : 'No meals planned';
+  const line = (n, end, box) => h(box ? 'label' : 'div', {className: 'line'}, ...(box ? [box] : []),
+    h('span', {className: tile({cat: n.cat || Object.keys(CATS)[0]})}, n.m[0] ? picture(n.m[0]) : autoPic(n.name, n.cat)),
+    h('span', {className: 'grow'}, h('b', {textContent: n.name}), h('span', {className: 'sub', textContent: n.why})), end);
+  const tag = (k, t) => h('span', {className: k}, h('span', {className: 'tag', textContent: t}));
+  const group = (t, l, f) => { if (l.length) out.push(h('h2', {textContent: `${t} (${l.length})`}), h('div', {className: 'panel'}, ...l.map(f))); };
+  const buy = all.filter(n => n.buy), go = buy.filter(n => !skip[n.key]);
+  group('To buy', buy, n => line(n, tag('need', `Buy ${n.buy}`), h('input', {type: 'checkbox', checked: !skip[n.key], onchange: e => { skip[n.key] = !e.target.checked; render(); }})));
+  if (buy.length) out.push(h('button', {className: 'main', style: 'width:100%;min-height:52px;border-radius:26px;margin-top:14px', disabled: !go.length, textContent: go.length ? `Add ${go.length} to next week's list` : 'Nothing ticked', onclick: () => addNeeds(go)}));
+  group("On next week's list", all.filter(n => n.short && !n.buy), n => line(n, tag('ok', `Buying ${n.listed}`)));
+  group('Already at home', all.filter(n => !n.short), n => line(n, tag('ok', '✓ Enough')));
+  if (!all.length) out.push(h('p', {className: 'empty', textContent: p.length ? 'These recipes have no ingredients yet.' : 'Tap "+ Plan" on a recipe first.'}));
+  $('recipes').replaceChildren(...out);
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+async function addNeeds(list) {
+  const touched = list.map(n => {
+    let i = n.m.find(x => x.onList) || n.m[0];
+    if (!i) {
+      i = {id: newId(), name: n.name, cat: n.cat || Object.keys(CATS)[0], needsCat: !n.cat, store: n.store, qty: 0, exp: '', photo: '', datePhoto: '', onList: false, got: false, needsDate: false};
+      items.push(i);
+    }
+    i.buyQty = (i.onList ? i.buyQty : 0) + n.buy;
+    i.onList = true; i.got = false;
+    return i;
+  });
+  view = 'shop';
+  if (await save(...touched)) { scrollTo(0, 0); toast(`${touched.length} added to next week's list.`); }
+}
+// Takes a cooked recipe's ingredients off the pantry, using the earliest dates first.
+async function cooked(r) {
+  if (!confirm(`Cooked ${r.name}? This takes its ingredients off your pantry. Seasonings stay as they are.`)) return;
+  const touched = new Set();
+  for (const g of r.ings) {
+    if (catOf(g.name) === 'Seasonings') continue;
+    let n = g.qty;
+    for (const i of matches(g.name).filter(i => i.qty && !expired(i)).sort(byDate)) {
+      const use = Math.min(n, i.qty);
+      if (use <= 0) break;
+      i.qty = r2(i.qty - use); n = r2(n - use); touched.add(i);
+    }
+  }
+  r.planned = false;
+  if (await keep((s, t) => { touched.forEach(i => s.put(i)); t.put(r); })) toast(`${r.name} cooked. ${touched.size} pantry item${touched.size === 1 ? '' : 's'} updated.`);
+}
+let redit = null, rd = {};
+function ingRow(g) {
+  const note = h('span', {className: 'sub grow', style: 'flex:1'}), num = h('b', {textContent: g.qty});
+  const store = h('select', {className: 'field', 'aria-label': 'Buy from', style: 'margin-top:8px', onchange: e => { g.store = e.target.value; }}, ...STORES.map(s => new Option(s, s, false, s === g.store)));
+  const show = () => {
+    const m = matches(g.name), have = total(m.filter(i => !expired(i)), 'qty');
+    note.textContent = !g.name.trim() ? '' : have ? `${have} at home` : m.some(i => i.qty) ? 'At home, expired' : 'Not at home';
+    store.hidden = !g.name.trim() || m.length > 0;
+  };
+  const step = d => { g.qty = Math.max(1, r2(g.qty + d)); num.textContent = g.qty; };
+  const input = h('input', {className: 'field', value: g.name, maxLength: 80, autocomplete: 'off', placeholder: 'Ingredient', 'aria-label': 'Ingredient name', oninput: e => { g.name = e.target.value; show(); },
+    onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); addIng(); } }});
+  input.setAttribute('list', 'names');
+  const row = h('div', {className: 'ing'}, input, h('div', {className: 'acts'}, note,
+    h('div', {className: 'step'}, h('button', {type: 'button', textContent: '−', 'aria-label': 'Less', onclick: () => step(-1)}), num, h('button', {type: 'button', textContent: '+', 'aria-label': 'More', onclick: () => step(1)})),
+    h('button', {type: 'button', className: 'x', textContent: '✕', 'aria-label': 'Remove ingredient', onclick: () => { rd.ings.splice(rd.ings.indexOf(g), 1); row.remove(); }})), store);
+  show();
+  return row;
+}
+function addIng(focus = true) {
+  const g = {name: '', qty: 1, store: STORES[0]};
+  rd.ings.push(g);
+  const row = ingRow(g);
+  $('ings').append(row);
+  if (focus) row.querySelector('input').focus();
+}
+function drawRecipeDraft() {
+  $('rpreview').replaceChildren(recipePic({photo: rd.photo, name: $('rname').value}));
+  $('rphotoClear').hidden = !rd.photo;
+  const u = ($('rnotes').value.match(/https?:\/\/\S+/) || [''])[0];
+  $('rlink').hidden = !u;
+  if (u) { $('rlink').href = u; $('rlink').textContent = 'Open recipe link'; }
+}
+function editRecipe(r) {
+  redit = r || null;
+  rd = {photo: r ? r.photo : '', ings: r ? r.ings.map(g => ({...g})) : []};
+  $('rTitle').textContent = r ? 'Edit recipe' : 'Add recipe';
+  $('rname').value = r ? r.name : '';
+  $('rnotes').value = r ? r.notes : '';
+  $('rdel').hidden = !r;
+  $('names').replaceChildren(...[...new Set(items.map(i => i.name))].sort().map(n => new Option(n)));
+  $('ings').replaceChildren(...rd.ings.map(ingRow));
+  if (!rd.ings.length) addIng(false);
+  drawRecipeDraft();
+  $('rsheet').showModal();
+  $('rsheet').scrollTop = 0;
+}
+
 const byDate = (a, b) => (a.exp || '9999').localeCompare(b.exp || '9999') || a.name.localeCompare(b.name);
+const catNo = i => Object.keys(CATS).indexOf(i.cat);
 function render() {
-  const soon = items.filter(i => status(i).c), list = items.filter(i => i.onList), shop = view === 'shop';
-  $('pantry').hidden = shop; $('shop').hidden = !shop;
-  $('title').textContent = shop ? 'Next week' : 'Pantry';
-  $('tabPantry').setAttribute('aria-current', shop ? 'false' : 'page');
+  const soon = items.filter(i => status(i).c), list = items.filter(i => i.onList), shop = view === 'shop', rec = view === 'recipes' || view === 'check';
+  $('pantry').hidden = view !== 'pantry'; $('shop').hidden = !shop; $('recipes').hidden = !rec;
+  $('title').textContent = {shop: 'Next week', recipes: 'Recipes', check: 'Pantry check'}[view] || 'Pantry';
+  $('tabPantry').setAttribute('aria-current', view === 'pantry' ? 'page' : 'false');
+  $('tabRecipes').setAttribute('aria-current', rec ? 'page' : 'false');
   $('tabShop').setAttribute('aria-current', shop ? 'page' : 'false');
   $('tabShop').textContent = 'Next week' + (list.length ? ` (${list.length})` : '');
+  $('add').setAttribute('aria-label', rec ? 'Add recipe' : 'Add item');
+  if (view === 'recipes') return drawRecipes();
+  if (view === 'check') return drawCheck();
   if (shop) {
     const got = list.filter(i => i.got);
     $('summary').textContent = list.length ? `${got.length} of ${list.length} bought` : 'Purchase list';
     const out = [];
     for (const st of STORES) {
-      const l = list.filter(i => i.store === st).sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+      const l = list.filter(i => i.store === st).sort((a, b) => catNo(a) - catNo(b) || a.name.localeCompare(b.name));
       if (l.length) out.push(h('h2', {textContent: st}), ...l.map(shopRow));
     }
     if (!list.length) out.push(h('p', {className: 'empty', textContent: 'Nothing to buy yet. Tap "+ List" on a pantry item, or the + button for something new.'}));
@@ -368,6 +571,7 @@ function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clear
 async function finish() {
   const got = items.filter(i => i.onList && i.got);
   got.forEach(i => {
+    if (expired(i)) i.qty = 0; // expired stock is replaced, not added to
     if (!i.qty) { i.exp = ''; i.datePhoto = ''; }
     i.qty = r2(i.qty + i.buyQty);
     i.needsDate = i.cat !== 'Household';
@@ -388,10 +592,12 @@ function drawDraft() {
   if (draft.datePhoto) $('dateImg').src = draft.datePhoto; else $('dateImg').removeAttribute('src');
   $('dateHint').hidden = !draft.datePhoto || !!$('exp').value;
 }
+let catPicked = false;
 const HELP = $('readout').textContent;
 function edit(i) {
   editing = i || null;
-  const v = i || {name: '', cat: CATS[filter] ? filter : 'Fridge', qty: view === 'shop' ? 0 : 1, store: STORES[0], exp: '', onList: view === 'shop'};
+  catPicked = !!i || !!CATS[filter];
+  const v = i || {name: '', cat: CATS[filter] ? filter : Object.keys(CATS)[0], qty: view === 'shop' ? 0 : 1, store: STORES[0], exp: '', onList: view === 'shop'};
   draft = {photo: v.photo || '', datePhoto: v.datePhoto || ''};
   $('sheetTitle').textContent = i ? 'Edit item' : 'Add item';
   for (const k of ['name', 'cat', 'qty', 'store', 'exp']) $(k).value = v[k];
@@ -403,7 +609,9 @@ function edit(i) {
   $('sheet').showModal();
   $('sheet').scrollTop = 0;
 }
-$('name').oninput = $('cat').onchange = $('exp').onchange = drawDraft;
+$('name').oninput = () => { if (!catPicked) $('cat').value = guessCat($('name').value) || Object.keys(CATS)[0]; drawDraft(); };
+$('cat').onchange = () => { catPicked = true; drawDraft(); };
+$('exp').onchange = drawDraft;
 function useText(raw) {
   const t = raw.trim();
   if (!t) { $('readout').textContent = HELP; return; }
@@ -456,9 +664,9 @@ $('form').onsubmit = async e => {
   e.preventDefault();
   const name = $('name').value.trim();
   if (!name) { $('name').value = ''; $('name').reportValidity(); return; }
-  const old = editing || {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), buyQty: 1, got: false};
+  const old = editing || {id: newId(), buyQty: 1, got: false};
   const onList = $('onList').checked;
-  const next = {...old, ...draft, name, cat: $('cat').value, qty: r2(+$('qty').value), store: $('store').value, exp: $('exp').value, onList, got: onList && old.got, needsDate: false};
+  const next = {...old, ...draft, name, cat: $('cat').value, qty: r2(+$('qty').value), store: $('store').value, exp: $('exp').value, onList, got: onList && old.got, needsDate: false, needsCat: false};
   if (editing) items[items.indexOf(editing)] = next; else items.push(next);
   editing = next;
   if (await save(next)) $('sheet').close();
@@ -472,12 +680,39 @@ $('del').onclick = async () => {
   render();
 };
 
+/* ---------- recipe sheet ---------- */
+$('ingAdd').onclick = () => addIng();
+$('rname').oninput = $('rnotes').oninput = drawRecipeDraft;
+$('rphotoFile').onchange = async e => {
+  const f = e.target.files[0], d = rd;
+  e.target.value = '';
+  if (!f) return;
+  try { d.photo = await shrink(f, 600); if (d === rd) drawRecipeDraft(); } catch (err) { alert("That photo couldn't be opened. Try another one."); }
+};
+$('rphotoClear').onclick = () => { rd.photo = ''; drawRecipeDraft(); };
+$('rcancel').onclick = () => $('rsheet').close();
+$('rform').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('rname').value.trim();
+  if (!name) { $('rname').value = ''; $('rname').reportValidity(); return; }
+  const next = {...(redit || {id: newId(), planned: false}), name, photo: rd.photo, notes: $('rnotes').value.trim(), ings: rd.ings.filter(g => g.name.trim()).map(g => ({...g, name: g.name.trim()}))};
+  if (redit) recipes[recipes.indexOf(redit)] = next; else recipes.push(next);
+  redit = next;
+  if (await saveRecipe(next)) $('rsheet').close();
+};
+$('rdel').onclick = async () => {
+  if (!confirm(`Delete ${redit.name}?`)) return;
+  const id = redit.id;
+  recipes = recipes.filter(r => r.id !== id);
+  if (await keep((s, r) => r.delete(id))) $('rsheet').close();
+};
+
 /* ---------- settings and backup ---------- */
 $('more').onclick = () => { $('days').value = days; $('settings').showModal(); };
 $('setDone').onclick = () => $('settings').close();
 $('days').onchange = e => { days = +e.target.value; try { localStorage.setItem('pantry-days', days); } catch (err) {} render(); };
 $('export').onclick = async () => {
-  const file = new File([JSON.stringify({app: 'home-pantry', items})], `pantry-backup-${today()}.json`, {type: 'application/json'});
+  const file = new File([JSON.stringify({app: 'home-pantry', items, recipes})], `pantry-backup-${today()}.json`, {type: 'application/json'});
   if (navigator.canShare && navigator.canShare({files: [file]})) {
     try { await navigator.share({files: [file]}); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -491,18 +726,23 @@ $('importFile').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';
   if (!f) return;
-  let list;
+  let list, recs;
   try {
     const d = JSON.parse(await f.text());
     if (d.app !== 'home-pantry' || !Array.isArray(d.items)) throw 0;
     list = d.items.filter(i => i && typeof i.name === 'string').map((i, n) => ({
-      id: String(i.id || 'i' + n), name: i.name.slice(0, 80), cat: i.cat in CATS ? i.cat : 'Fridge', store: STORES.includes(i.store) ? i.store : STORES[0],
+      id: String(i.id || 'i' + n), name: i.name.slice(0, 80), cat: String(i.cat), needsCat: !!i.needsCat, store: STORES.includes(i.store) ? i.store : STORES[0],
       qty: num(i.qty, 0), buyQty: num(i.buyQty, 1) || 1, exp: /^\d{4}-\d\d-\d\d$/.test(i.exp) ? i.exp : '', photo: img(i.photo), datePhoto: img(i.datePhoto),
-      onList: !!i.onList, got: !!i.got, needsDate: !!i.needsDate}));
+      onList: !!i.onList, got: !!i.got, needsDate: !!i.needsDate})).map(fixCat);
+    // Backups made before recipes existed leave the recipes on this phone alone.
+    recs = !Array.isArray(d.recipes) ? recipes : d.recipes.filter(r => r && typeof r.name === 'string').map((r, n) => ({
+      id: String(r.id || 'r' + n), name: r.name.slice(0, 80), photo: img(r.photo), notes: String(r.notes || '').slice(0, 10000), planned: !!r.planned,
+      ings: (Array.isArray(r.ings) ? r.ings : []).filter(g => g && typeof g.name === 'string' && g.name.trim()).map(g => ({name: g.name.trim().slice(0, 80), qty: num(g.qty, 1) || 1, store: STORES.includes(g.store) ? g.store : STORES[0]}))}));
   } catch (err) { alert("That file isn't a pantry backup."); return; }
-  if (!confirm(`Replace everything here with the ${list.length} items in this backup?`)) return;
-  try { await write(s => { s.clear(); list.forEach(i => s.put(i)); }); } catch (err) { alert("Couldn't import. Your current items are unchanged."); return; }
+  if (!confirm(`Replace everything here with the ${list.length} items and ${recs.length} recipes in this backup?`)) return;
+  try { await write((s, r) => { s.clear(); r.clear(); list.forEach(i => s.put(i)); recs.forEach(i => r.put(i)); }); } catch (err) { alert("Couldn't import. Your current items are unchanged."); return; }
   items = list;
+  recipes = recs;
   render();
   $('settings').close();
   toast('Backup imported.');
@@ -511,11 +751,17 @@ $('importFile').onchange = async e => {
 /* ---------- start ---------- */
 $('search').oninput = render;
 $('tabPantry').onclick = () => { view = 'pantry'; render(); scrollTo(0, 0); };
+$('tabRecipes').onclick = () => { view = 'recipes'; render(); scrollTo(0, 0); };
 $('tabShop').onclick = () => { view = 'shop'; render(); scrollTo(0, 0); };
-$('add').onclick = () => edit();
+$('add').onclick = () => view === 'recipes' || view === 'check' ? editRecipe() : edit();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && db) render(); });
 (async () => {
-  try { db = await openDb(); items = await readAll(); render(); }
+  try { db = await openDb(); items = await readAll('items'); recipes = await readAll('recipes');
+    const old = items.filter(i => !(i.cat in CATS));
+    items = items.map(fixCat);
+    render();
+    if (old.length) await save(...items.filter(i => old.some(o => o.id === i.id)));
+  }
   catch (e) { $('summary').textContent = "Storage isn't available. Turn off Private Browsing and open the app again."; $('add').disabled = true; }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 })();
